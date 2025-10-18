@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning App UI</title>
+
+  <!-- Remix Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --color-bg: #f4f4f4;
+      --color-header-bg-image: url('https://i.pinimg.com/1200x/71/08/34/710834902c903744544b1d334a608d64.jpg');
+      --color-header-text: #fff;
+      --color-header-bg-overlay: rgb(47 57 72 / 25%);
+      --color-primary: #870e19;
+      --color-text-default: rgba(52, 77, 84, 1);
+      --color-text-active: #870e19;
+      --color-shadow: rgba(0, 0, 0, 0.1);
+      --color-card-bg: #fff;
+      --color-card-shadow: rgba(0, 0, 0, 0.05);
+      --color-search-icon: #999;
+      --color-nav-active: #eee;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body,
+    html {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--color-bg);
+    }
+
+    .main-header.learning-header {
+      background: var(--color-header-bg-image) no-repeat center center / cover;
+      color: var(--color-header-text);
+      padding: 16px 16px 24px;
+      position: relative;
+    }
+
+    .main-header.learning-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--color-header-bg-overlay);
+      z-index: 0;
+    }
+
+    .main-header.learning-header>.custom-container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .custom-container {
+      margin: 0 auto;
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .header-left,
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-logo img {
+      height: 24px;
+    }
+
+    .text-white {
+      color: var(--color-header-text);
+      font-size: 22px;
+    }
+
+    .header-bottom {
+      margin-bottom: 20px;
+    }
+
+    .customer-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .customer-name h2 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .customer-name img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .header-bottom h5 {
+      font-weight: 400;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 40px 12px 16px;
+      border: none;
+      border-radius: 50px;
+      outline: none;
+      font-size: 14px;
+      box-shadow: 0 4px 8px var(--color-card-shadow);
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-search-icon);
+      font-size: 18px;
+    }
+
+    /* ==== Bottom Navigation Fixed ==== */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      margin-bottom: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      background-color: var(--color-card-bg);
+      box-shadow: 0 0 4px var(--color-shadow);
+      z-index: 100;
+      padding: 10px 0 12px;
+    }
+
+    .mobile-nav ul {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mobile-nav a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      text-decoration: none;
+      color: var(--color-text-default);
+      position: relative;
+    }
+
+    .mobile-nav a i {
+      font-size: 22px;
+    }
+
+    .mobile-nav li.active a {
+      color: var(--color-text-active);
+    }
+
+    .mobile-nav li.active .icon-wrapper {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 6px solid var(--color-nav-active);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: -35px;
+      z-index: 2;
+    }
+
+    .mobile-nav li.active a i {
+      color: var(--color-card-bg);
+      font-size: 24px;
+    }
+
+    .mobile-nav li.active span {
+      margin-top: 30px;
+      font-weight: 600;
+    }
+
+    .mobile-nav li:not(.active) span {
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    .mobile-nav li:not(.active) a i {
+      margin-bottom: 4px;
+    }
+
+    main {
+      padding: 0 0 100px;
+    }
+
+    .content-section {
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .content-section h3 {
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--color-card-bg);
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px var(--color-card-shadow);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header (now part of scrollable body) -->
+  <header class="main-header learning-header">
+    <div class="custom-container">
+      <div class="top-header">
+        <div class="header-left">
+          <a class="text-white" href="#">
+            <i class="ri-menu-2-fill"></i>
+          </a>
+          <a href="index.html" class="header-logo">
+            <img src="https://themes.pixelstrap.net/multikit/assets/images/logo/1.svg" alt="logo">
+          </a>
+        </div>
+        <div class="header-right">
+          <a class="text-white" href="cart.html">
+            <i class="ri-shopping-bag-3-line"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="header-bottom">
+        <div class="customer-name">
+          <h2>Hello Jacob</h2>
+          <img src="https://themes.pixelstrap.net/multikit/assets/images/learning/hand.png" alt="👋">
+        </div>
+        <h5>Learn from the top Educator!!</h5>
+      </div>
+
+      <div class="search-box index-search">
+        <input type="search" class="form-control" placeholder="Search">
+        <i class="ri-search-line"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scrollable Main Body -->
+  <main>
+    <div class="content-section">
+      <h3>Featured Courses</h3>
+      <div class="card">📘 Course 1 - Introduction to Design</div>
+      <div class="card">📗 Course 2 - Mastering JavaScript</div>
+      <div class="card">📕 Course 3 - Mobile App Development</div>
+      <div class="card">📙 Course 4 - UI/UX Essentials</div>
+      <div class="card">📒 Course 5 - Data Structures</div>
+      <div class="card">📘 Course 6 - Python for Beginners</div>
+      <div class="card">📗 Course 7 - Web Performance</div>
+      <div class="card">📕 Course 8 - React Native</div>
+      <div class="card">📙 Course 9 - Product Management</div>
+      <div class="card">📒 Course 10 - Marketing 101</div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation (still fixed) -->
+  <div class="mobile-nav">
+    <ul>
+      <li class="active">
+        <a href="index.html">
+          <div class="icon-wrapper">
+            <i class="ri-home-5-line"></i>
+          </div>
+          <span>Home</span>
+        </a>
+      </li>
+      <li>
+        <a href="search.html">
+          <i class="ri-search-line"></i>
+          <span>Search</span>
+        </a>
+      </li>
+      <li>
+        <a href="my-course.html">
+          <i class="ri-play-circle-line"></i>
+          <span>My Courses</span>
+        </a>
+      </li>
+      <li>
+        <a href="wishlist.html">
+          <i class="ri-bookmark-line"></i>
+          <span>Wishlist</span>
+        </a>
+      </li>
+      <li>
+        <a href="account.html">
+          <i class="ri-user-3-line"></i>
+          <span>Account</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+</body>
+
+</html>
